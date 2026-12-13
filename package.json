@@ -1,0 +1,5 @@
+{
+  "name": "coursemate-ug",
+  "private": true,
+  "scripts": { "test": "node --test tests/core.test.js" }
+}

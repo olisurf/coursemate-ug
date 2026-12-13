@@ -1,0 +1,27 @@
+{
+  "name": "Level 200 BSc Computer Science, Semester 1, 2026/27",
+  "note": "MATH 223 is Group 3. Rooms and times can change: check Sakai or your class rep.",
+  "timezone": "Africa/Accra",
+  "courses": {
+    "DCIT 201": { "title": "Programming I", "aliases": ["201", "programming", "java"] },
+    "DCIT 203": { "title": "Digital and Logic System Design", "aliases": ["203", "logic", "digital"] },
+    "DCIT 207": { "title": "Computer Organisation and Architecture", "aliases": ["207", "comp org", "architecture", "computer organisation"] },
+    "DCIT 211": { "title": "Database Fundamentals", "aliases": ["211", "database", "databases", "db"] },
+    "CBAS 210": { "title": "CBAS 210", "aliases": ["cbas", "210"] },
+    "MATH 223": { "title": "Calculus II (Group 3)", "aliases": ["223", "math", "maths", "calculus"] }
+  },
+  "lectures": [
+    { "course": "DCIT 201", "day": 1, "start": "07:30", "end": "08:20", "room": "NNB2" },
+    { "course": "DCIT 203", "day": 1, "start": "08:30", "end": "09:20", "room": "NNB2" },
+    { "course": "CBAS 210", "day": 1, "start": "09:30", "end": "11:20", "room": "JQB09" },
+    { "course": "DCIT 211", "day": 2, "start": "11:30", "end": "13:20", "room": "JQB14" },
+    { "course": "MATH 223", "day": 2, "start": "15:30", "end": "17:20", "room": "MATH05" },
+    { "course": "DCIT 203", "day": 3, "start": "15:30", "end": "17:20", "room": "NNB3" },
+    { "course": "DCIT 207", "day": 4, "start": "07:30", "end": "09:20", "room": "NNB3" },
+    { "course": "CBAS 210", "day": 4, "start": "15:30", "end": "16:20", "room": "JQB19" },
+    { "course": "MATH 223", "day": 5, "start": "07:30", "end": "09:20", "room": "FCOSR3" },
+    { "course": "DCIT 211", "day": 5, "start": "09:30", "end": "10:20", "room": "N3" },
+    { "course": "DCIT 201", "day": 5, "start": "15:30", "end": "17:20", "room": "NNB2" },
+    { "course": "DCIT 207", "day": 5, "start": "17:30", "end": "19:20", "room": "NNB3" }
+  ]
+}

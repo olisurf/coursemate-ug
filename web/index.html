@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>CourseMate UG | Your timetable and deadlines</title>
+  <meta name="description" content="Ask CourseMate when and where your next lecture is, what's on any day, when you're free, and keep track of every deadline. Built for University of Ghana students." />
+  <meta name="theme-color" content="#1e1b4b" />
+  <link rel="preload" as="image" href="https://images.unsplash.com/photo-1770721666603-ff87f3c2ed04?auto=format&fit=crop&w=1800&q=75" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234f46e5'/%3E%3Cpath d='M16 22h32M16 32h22M16 42h14' stroke='%23fff' stroke-width='6' stroke-linecap='round'/%3E%3Ccircle cx='46' cy='42' r='6' fill='%23fbbf24'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Hero: Balme Library, University of Ghana (Unsplash, free licence) -->
+  <div class="hero">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <header class="top">
+      <div class="wrap top-inner">
+        <a class="brand" href="./" aria-label="CourseMate UG home">
+          <svg class="logo" viewBox="0 0 44 44" aria-hidden="true">
+            <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#818cf8"/><stop offset="1" stop-color="#4338ca"/></linearGradient></defs>
+            <rect width="44" height="44" rx="13" fill="url(#lg)"/>
+            <path d="M30.5 15.2A10 10 0 1 0 30.5 28.8" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round"/>
+            <path d="M22 16.5V22l3.6 2.6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="32.5" cy="22" r="3.1" fill="#fbbf24"/>
+          </svg>
+          <span class="brand-text"><b>CourseMate</b><small>University of Ghana</small></span>
+        </a>
+        <span class="mode" id="mode" title="How answers are produced"><i></i><span id="modeText">Offline</span></span>
+      </div>
+    </header>
+
+    <div class="wrap hero-inner">
+      <div class="greet">
+        <p class="greet-hi" id="greetHi">Hello</p>
+        <p class="greet-date" id="greetDate">&nbsp;</p>
+      </div>
+      <div class="clock" id="clock" aria-label="Time in Accra">--:--</div>
+    </div>
+
+    <div class="wrap">
+      <nav class="weekstrip" id="weekstrip" aria-label="This week"></nav>
+
+      <section class="next" id="nextCard" aria-live="polite">
+        <div class="next-time" id="nextTime">
+          <span class="nt-day" id="ntDay">&nbsp;</span>
+          <span class="nt-clock" id="ntClock">--:--</span>
+          <span class="nt-ampm" id="ntAmpm"></span>
+        </div>
+        <div class="next-body">
+          <div class="next-top">
+            <span class="next-label" id="nextLabel"><i></i><span id="nextLabelText">Next class</span></span>
+            <span class="countdown" id="countdown"></span>
+          </div>
+          <p class="next-code" id="nextCode">Loading your timetable...</p>
+          <p class="next-title" id="nextTitle"></p>
+          <div class="next-meta">
+            <span class="room-chip" id="roomChip" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0C18.5 15.4 12 21 12 21z"/><circle cx="12" cy="10" r="2.4"/></svg>
+              <span id="roomText"></span>
+            </span>
+            <span class="range" id="range"></span>
+          </div>
+          <div class="progress" id="progress" hidden><span id="progressBar"></span></div>
+          <p class="then" id="then"></p>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <section class="chat card" aria-label="Chat with CourseMate">
+      <div class="log" id="log" role="log" aria-live="polite"></div>
+      <div class="chips" id="chips">
+        <button type="button">What's next?</button>
+        <button type="button">Tomorrow</button>
+        <button type="button">Where is DCIT 203?</button>
+        <button type="button">When am I free on Thursday?</button>
+        <button type="button">What's due this week?</button>
+      </div>
+      <form class="ask" id="ask">
+        <input id="q" type="text" autocomplete="off" maxlength="300" placeholder='Ask, or add a deadline: "DCIT 211 assignment due Friday 5pm"' aria-label="Your question" />
+        <button class="send" type="submit" aria-label="Send">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l16-8-6 16-2.5-6.5z"/></svg>
+        </button>
+      </form>
+    </section>
+
+    <section class="card deadlines">
+      <div class="dl-head">
+        <h2>My deadlines</h2>
+        <button type="button" class="ghost" id="exportBtn">Add to calendar</button>
+      </div>
+      <ul id="dlList"></ul>
+      <p class="hint">Saved on this phone only. "Add to calendar" downloads a file your calendar app opens, with reminders a day and 3 hours before.</p>
+    </section>
+
+    <section class="card week">
+      <h2>This week's lectures</h2>
+      <div id="week"></div>
+      <p class="hint" id="ttNote"></p>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    <p>Built by <a href="https://olisurf.github.io">Prince Theophilus Sarfo</a> · <a href="https://github.com/olisurf/coursemate-ug">Open source</a></p>
+  </footer>
+
+  <script src="js/core.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
